@@ -11,12 +11,13 @@ let clearBtn = document.querySelector("#clearBtn");
 addBtn.addEventListener("click", () => {
     if (!taskInput.value) return alert("Please enter a task.");
 
-     
+
     let li = document.createElement("li");
     let span = document.createElement("span");
     let deletE = document.createElement("button");
     let done = document.createElement("span");
-  
+
+
     li.classList.add("todo-tasks");
     done.classList.add("done");
     done.textContent = "✓";
@@ -27,18 +28,20 @@ addBtn.addEventListener("click", () => {
 
     li.append(span, deletE, done);
     ul.append(li);
-  
+
+    taskInput.value = "";
+
     taskInput.focus();
 
     totalCount.textContent = ul.children.length;
-  
+
 
     deletE.addEventListener("click", () => {
         li.remove();
         totalCount.textContent = ul.children.length;
         leftCount.textContent = ul.children.length;
         doneCount.textContent = document.querySelectorAll(".todo-tasks.done").length;
-        
+
     })
 
     done.addEventListener("click", () => {
@@ -55,13 +58,18 @@ addBtn.addEventListener("click", () => {
         leftCount.textContent = 0;
     })
 
-  
+
 
 })
 
- taskInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-            addBtn.click();
-        }
-    })
+taskInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        addBtn.click();
+    }
+})
+taskInput.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace") {
+
+    }
+});
 
