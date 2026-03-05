@@ -1,0 +1,59 @@
+let taskInput = document.querySelector("#taskInput");
+let addBtn = document.querySelector("#addBtn");
+let statuS = [document.querySelector(".stats")];
+let ul = document.querySelector(".todo-list");
+let totalCount = document.querySelector("#totalCount");
+let doneCount = document.querySelector("#doneCount");
+let leftCount = document.querySelector("#leftCount");
+
+
+addBtn.addEventListener("click", () => {
+    if (!taskInput.value) return alert("Please enter a task.");
+
+     
+    let li = document.createElement("li");
+    let span = document.createElement("span");
+    let deletE = document.createElement("button");
+    let done = document.createElement("span");
+  
+    li.classList.add("todo-tasks");
+    done.classList.add("done");
+    done.textContent = "✓";
+
+
+    span.textContent = taskInput.value;
+    deletE.textContent = "X";
+
+    li.append(span, deletE, done);
+    ul.append(li);
+  
+    taskInput.focus();
+
+    totalCount.textContent = ul.children.length;
+  
+
+    deletE.addEventListener("click", () => {
+        li.remove();
+        totalCount.textContent = ul.children.length;
+        leftCount.textContent = ul.children.length;
+        doneCount.textContent = document.querySelectorAll(".todo-tasks.done").length;
+        
+    })
+
+    done.addEventListener("click", () => {
+        li.classList.toggle("done");
+        let doneTasks = document.querySelectorAll(".todo-tasks.done").length;
+        doneCount.textContent = doneTasks;
+        leftCount.textContent = ul.children.length - doneTasks;
+    })
+
+  
+
+})
+
+ taskInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            addBtn.click();
+        }
+    })
+

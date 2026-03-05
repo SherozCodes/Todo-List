@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List — Task</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h1>To-Do <span>List</span></h1>
+  <p class="subtitle">JavaScript amaliyot vazifasi — siz JS yozasiz!</p>
+
+  <div class="input-row">
+    <input type="text" id="taskInput" placeholder="Yangi vazifa qo'shing..." />
+    <button id="addBtn">+ Qo'sh</button>
+  </div>
+
+  <ul class="todo-list">
+
+    <!-- <li class="todo-tasks">
+      <span>pull up</span>
+      <button>X</button>
+    </li> -->
+    
+  </ul>
+
+  <div class="stats">
+    <div class="stat">Jami: <strong id="totalCount">0</strong></div>
+    <div class="stat">Bajarildi: <strong id="doneCount">0</strong></div>
+    <div class="stat">Qoldi: <strong id="leftCount">0</strong></div>
+  </div>
+
+  <ul id="taskList"></ul>
+  <p class="empty" id="emptyMsg">Hozircha vazifalar yo'q 🙂</p>
+
+ 
+<script src="./script.js"></script>
+
+</body>
+</html>
