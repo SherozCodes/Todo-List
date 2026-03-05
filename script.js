@@ -5,6 +5,7 @@ let ul = document.querySelector(".todo-list");
 let totalCount = document.querySelector("#totalCount");
 let doneCount = document.querySelector("#doneCount");
 let leftCount = document.querySelector("#leftCount");
+let clearBtn = document.querySelector("#clearBtn");
 
 
 addBtn.addEventListener("click", () => {
@@ -45,6 +46,13 @@ addBtn.addEventListener("click", () => {
         let doneTasks = document.querySelectorAll(".todo-tasks.done").length;
         doneCount.textContent = doneTasks;
         leftCount.textContent = ul.children.length - doneTasks;
+    })
+
+    clearBtn.addEventListener("click", () => {
+        ul.textContent = "";
+        totalCount.textContent = 0;
+        doneCount.textContent = 0;
+        leftCount.textContent = 0;
     })
 
   
